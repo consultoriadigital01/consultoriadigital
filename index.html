@@ -17974,7 +17974,7 @@ function atAba(k){ const el=[...document.querySelectorAll('.nav-item')].find(b=>
     if(!el.classList.contains('fx-lume')){ el.classList.add('fx-lume'); if(!el.querySelector(':scope>.fx-luz')){ const l=document.createElement('i'); l.className='fx-luz'; el.prepend(l); } }
     const r=el.getBoundingClientRect(); el.style.setProperty('--lx',(ev.clientX-r.left)+'px'); el.style.setProperty('--ly',(ev.clientY-r.top)+'px'); }); },{passive:true});
   /* entrada suave ao trocar de aba */
-  if(typeof setTab==='function'){ const _st=setTab; setTab=function(tab){ const r=_st.apply(this,arguments); try{ const d=document.getElementById('tab-'+abaAtual); if(d&&!reduz()&&document.documentElement.classList.contains('nx')) d.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:190,easing:'cubic-bezier(.32,.72,0,1)'}); else if(d&&!reduz()){ d.classList.remove('fx-entra'); void d.offsetWidth; d.classList.add('fx-entra'); d.addEventListener('animationend',function f(ev){ if(ev.target===d){ d.classList.remove('fx-entra'); d.removeEventListener('animationend',f); } }); } }catch(e){} return r; }; }
+  if(typeof setTab==='function'){ const _st=setTab; setTab=function(tab){ const r=_st.apply(this,arguments); try{ const d=document.getElementById('tab-'+abaAtual); if(d&&!reduz()&&document.documentElement.classList.contains('nx')) window.svAba||d.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:190,easing:'cubic-bezier(.32,.72,0,1)'}); else if(d&&!reduz()){ d.classList.remove('fx-entra'); void d.offsetWidth; d.classList.add('fx-entra'); d.addEventListener('animationend',function f(ev){ if(ev.target===d){ d.classList.remove('fx-entra'); d.removeEventListener('animationend',f); } }); } }catch(e){} return r; }; }
   /* contadores do menu pulam quando mudam */
   try{ const vistos=new WeakMap(); new MutationObserver(ms=>{ ms.forEach(m=>{ const b=m.target.nodeType===3?m.target.parentNode:m.target; if(b&&b.classList&&b.classList.contains('nav-badge')){ const v=b.textContent; if(vistos.has(b)&&vistos.get(b)!==v){ b.classList.remove('fx-bump'); void b.offsetWidth; b.classList.add('fx-bump'); } vistos.set(b,v); } }); })
     .observe(document.getElementById('sidebar')||document.body,{subtree:true,childList:true,characterData:true}); }catch(e){}
@@ -22155,7 +22155,7 @@ html.nx.fx-leve .nx-vd,html.nx.fx-off .nx-vd{-webkit-backdrop-filter:none;backdr
  html.nx.nx-rail #nx-tg svg{transform:rotate(180deg)}
  html.nx.nx-rail #sidebar{visibility:hidden;opacity:0;pointer-events:none}
  html.nx.nx-rail .main{margin-left:84px!important}
- html.nx.nx-rail #nx-rail{display:flex;flex-direction:column;align-items:center;gap:3px;position:fixed;z-index:60;left:12px;top:12px;bottom:12px;width:62px;border-radius:calc(24px*var(--rk,1));padding:12px 0 10px;overflow-y:auto;scrollbar-width:none;background:var(--nx-gs);animation:nxsurge .2s var(--nx-ease)}
+ html.nx.nx-rail #nx-rail{display:flex} html.nx #nx-rail{flex-direction:column;align-items:center;gap:3px;position:fixed;z-index:60;left:12px;top:12px;bottom:12px;width:62px;border-radius:calc(24px*var(--rk,1));padding:12px 0 10px;overflow-y:auto;scrollbar-width:none;background:var(--nx-gs);animation:nxsurge .2s var(--nx-ease)}
 }
 @keyframes nxsurge{from{opacity:0}to{opacity:1}}
 .nx-rb{position:relative;width:44px;height:44px;flex:0 0 44px;border:0;border-radius:calc(15px*var(--rk,1));background:transparent;color:var(--text2);display:grid;place-items:center;cursor:pointer;font-size:19px;transition:background .18s,color .18s,transform .12s}
@@ -22318,13 +22318,13 @@ html.nx #nx-rail .nx-rl{margin-bottom:2px}
 html.nx #nx-rail .nx-rb i.pt{top:5px}
 .nx-sbt{display:none}
 @media(max-width:900px){
- html.nx.nx-mr{--nx-dk:env(safe-area-inset-bottom,0px)}
+ html.nx.nx-mr:not(.nx-2b){--nx-dk:env(safe-area-inset-bottom,0px)}
  html.nx .main{transition:margin-left .26s var(--nx-ease)}
  html.nx.nx-mr .main{margin-left:calc(64px + env(safe-area-inset-left,0px))!important}
- html.nx.nx-mr #nx-dock{display:none}
- html.nx.nx-mr #toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
- html.nx.nx-mr #nx-rail{--rb:clamp(40px,calc((100vh - 176px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/var(--nx-n,14)),46px);display:flex;flex-direction:column;align-items:center;gap:2px;position:fixed;z-index:45;left:calc(6px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:54px;border-radius:calc(22px*var(--rk,1));padding:8px 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--nx-gs);animation:nxrl .24s var(--nx-ease);-webkit-tap-highlight-color:transparent;touch-action:pan-y}
- @supports(height:1dvh){html.nx.nx-mr #nx-rail{--rb:clamp(40px,calc((100dvh - 176px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/var(--nx-n,14)),46px)}}
+ html.nx.nx-mr:not(.nx-2b) #nx-dock{display:none}
+ html.nx.nx-mr:not(.nx-2b) #toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+ html.nx.nx-mr #nx-rail{display:flex} html.nx #nx-rail{--rb:clamp(40px,calc((100vh - 176px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/var(--nx-n,14)),46px);flex-direction:column;align-items:center;gap:2px;position:fixed;z-index:45;left:calc(6px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:54px;border-radius:calc(22px*var(--rk,1));padding:8px 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--nx-gs);animation:nxrl .24s var(--nx-ease);-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+ @supports(height:1dvh){html.nx #nx-rail{--rb:clamp(40px,calc((100dvh - 176px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/var(--nx-n,14)),46px)}}
  html.nx #nx-rail::-webkit-scrollbar{display:none}
  html.nx #nx-rail .nx-rb{width:44px}
  html.nx #nx-rail .nx-rb.on::before{left:-5px}
@@ -22706,6 +22706,11 @@ html.nx-lz1.dark :is(.ini-nm,.ini-ic b,.ini-ic>span:last-child,.pl-h,.rg-d){text
 html.nx.nx.nx.nx.nx.nx-fd.nx-lz1.dark .ini-ib{background-color:color-mix(in srgb,var(--bg) 66%,transparent)!important}
 html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,var(--bg) 56%,transparent)!important}
 .nx-lz .ln{display:flex;align-items:center;gap:12px}.nx-lz .ln svg{flex:none;width:22px;height:22px;color:var(--text2)}.nx-lz .lc{display:flex;gap:7px;margin-top:4px}.nx-lz .lc button{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 6px;border-radius:calc(13px*var(--rk,1));border:1px solid var(--border);background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}.nx-lz .lc button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,transparent)}.nx-lz .lc i{width:14px;height:14px;border-radius:50%;background:#e2ecff;box-shadow:0 0 8px #e2ecff,inset 0 0 0 1px rgba(0,0,0,.2)}.nx-lz .lc [data-lc=q] i{background:#ffc478;box-shadow:0 0 8px #ffc478}.nx-lz .lc [data-lc=d] i{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+/* ===== duas barras no celular: a lateral termina acima da de baixo ===== */
+.nx-2bt{max-width:none!important;margin:0 0 14px!important}
+@media(min-width:901px){.nx-2bt{display:none!important}}
+@media(max-width:900px){html.nx.nx-2b #nx-rail#nx-rail{--rb:clamp(31px,calc((100dvh - 256px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/var(--nx-n,14)),46px);bottom:calc(82px + env(safe-area-inset-bottom,0px))}}
 </style>
 <script id="nx-js">
 /* ===== APP BYD · versão nova: menu que recolhe, central de comando, barra do celular, carro e cliente em foco, aparência e modo rápido.
@@ -22729,6 +22734,7 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
   document.addEventListener('input',e=>{ if(!e.target.closest||!e.target.closest('.nx-lz')) return; LF.v=lfN(e.target.value); L.s('bp_nx_lf',String(LF.v)); viv(); });
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.nx-lz [data-lc]'); if(!b) return; LF.c=b.dataset.lc; L.s('bp_nx_lfc',LF.c); if(!LF.v){ LF.v=55; L.s('bp_nx_lf','55'); } viv(); }); luzAp();
   let lt=0; new MutationObserver(()=>{ clearTimeout(lt); lt=setTimeout(luzAp,60); }).observe(R,{attributes:true,attributeFilter:['class','data-nxa']}); }
+ if(NOVO) document.addEventListener('change',e=>{ const b=e.target.closest&&e.target.closest('.nx-2bt'); if(!b) return; const on=e.target.checked; L.s('bp_nx_2b',on?'1':'0'); b.classList.toggle('on',on); R.classList.toggle('nx-2b',on); window.nxDock&&nxDock(); });
  /* chave das duas versões: no menu de tema e em Ajustes (existe nas duas) */
  const d0=lgMenuDesenha; lgMenuDesenha=function(m){ const r=d0.apply(this,arguments); if(NOVO) m.insertAdjacentHTML('afterbegin',luzHtml()); m.insertAdjacentHTML('beforeend',`<div class="nx-tm" role="group" aria-label="Versão do app"><button class="${NOVO?'on':''}" aria-pressed="${NOVO}" onclick="${NOVO?'':'nxVersao(1)'}">Versão nova</button><button class="${NOVO?'':'on'}" aria-pressed="${!NOVO}" onclick="${NOVO?'nxVersao(0)':''}">Versão normal</button></div>`); return r; };
  const verCard=()=>{ const t=$('tab-config'); if(!t||$('nx-ver')) return; t.insertAdjacentHTML('afterbegin',`<div class="card nx-ver" id="nx-ver" style="margin-bottom:14px;max-width:940px"><div><b style="font-size:14.5px">Versão do app: ${NOVO?'nova':'normal'}</b><p>${NOVO?'Menu que recolhe, busca geral, atalhos e aparência. Seus dados são os mesmos nas duas.':'A versão nova tem menu que recolhe, busca geral e atalhos. Seus dados são os mesmos nas duas.'}</p></div><button class="btn" onclick="nxVersao(${NOVO?0:1})">Usar a versão ${NOVO?'normal':'nova'}</button></div>`); };
@@ -22793,7 +22799,8 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
  /* celular: ☰ mostra e esconde a barra compacta; a seta no pé dela abre o menu completo */
  const mr=()=>!largo()&&R.classList.contains('nx-mr'), temRail=()=>largo()?R.classList.contains('nx-rail'):R.classList.contains('nx-mr');
  const nvh=document.querySelector('.topbar .nv-hist'), hbb=document.querySelector('.topbar .hb-b'), topo=()=>{ if(!nvh||!hbb||!mb) return; if(mr()) mb.after(nvh); else if(nvh.parentElement!==hbb) hbb.prepend(nvh); };
- const modoMr=v=>{ R.classList.toggle('nx-mr',v); topo(); L.s('bp_nx_mr',v?'1':'0'); fechaFly(); if(v) pintaRail(); else { dock._h=''; dock.classList.remove('fora'); pintaDock(); } mbt(); }, estilo=()=>L.g('bp_nx_mest','c');
+ const duas=()=>R.classList.contains('nx-2b'); R.classList.toggle('nx-2b',L.g('bp_nx_2b','1')!=='0');
+ const modoMr=v=>{ R.classList.toggle('nx-mr',v); topo(); L.s('bp_nx_mr',v?'1':'0'); fechaFly(); if(v) pintaRail(); if(!v||duas()) { dock._h=''; dock.classList.remove('fora'); pintaDock(); } mbt(); }, estilo=()=>L.g('bp_nx_mest','c');
  const mb=document.querySelector('.menu-btn'), mbt=()=>{ if(!mb) return; const a=mr(); mb.setAttribute('aria-expanded',a); mb.title=mb.ariaLabel=estilo()==='c'?(a?'Esconder menu':'Mostrar menu'):'Menu'; };
  if(mb){ mb.removeAttribute('onclick'); mb.onclick=()=>estilo()==='c'?modoMr(!mr()):abrirMenu(); }
  const sbt=document.createElement('button'); sbt.type='button'; sbt.className='nx-sbt'; const sbtx=()=>{ sbt.innerHTML=I('barra')+(mr()?'Usar sempre este menu':'Usar menu compacto'); };
@@ -22830,7 +22837,8 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
  /* ---------- barra do celular ---------- */
  const FAV0=['inicio','clientes','catalogo','pedido'], favs=()=>{ const f=L.j('bp_nx_fav',FAV0).filter(k=>nav(k)); FAV0.forEach(k=>{ if(f.length<4&&!f.includes(k)) f.push(k); }); return f.slice(0,4); };
  const dock=document.createElement('nav'); dock.id='nx-dock'; dock.className='nx-ui nx-vd'; dock.setAttribute('aria-label','Atalhos'); app.append(dock);
- function pintaDock(){ if(largo()||mr()) return; const F=favs().map(area), bt=x=>{ const c=cont(x.b); return `<button class="nx-db${x.k===abaAtual?' on':''}" data-k="${x.k}" ${x.k===abaAtual?'aria-current="page"':''}>${x.ic}<span>${E(x.n)}</span>${c&&c.classList.contains('hot')?`<i class="pt">${Number(c.textContent)>9?'9+':E(c.textContent)}</i>`:''}</button>`; };
+ window.nxDock=()=>{ dock._h=''; dock.classList.remove('fora'); pintaDock(); pintaRail(); };
+ function pintaDock(){ if(largo()||(mr()&&!duas())) return; const F=favs().map(area), bt=x=>{ const c=cont(x.b); return `<button class="nx-db${x.k===abaAtual?' on':''}" data-k="${x.k}" ${x.k===abaAtual?'aria-current="page"':''}>${x.ic}<span>${E(x.n)}</span>${c&&c.classList.contains('hot')?`<i class="pt">${Number(c.textContent)>9?'9+':E(c.textContent)}</i>`:''}</button>`; };
   const h=F.slice(0,2).map(bt).join('')+`<button class="nx-dm" data-cmd="1" aria-label="Buscar e fazer">${I('busca')}</button>`+F.slice(2).map(bt).join('');
   if(dock._h!==h){ const l=$('nx-dl')||Object.assign(document.createElement('i'),{id:'nx-dl'}); dock.innerHTML=dock._h=h; dock.prepend(l); l.style.position='absolute'; }
   requestAnimationFrame(()=>{ const l=$('nx-dl'), o=dock.querySelector('.on'); if(!l) return; if(o){ l.style.width=o.offsetWidth+'px'; l.style.transform=`translateX(${o.offsetLeft}px)`; l.style.opacity=1; } else l.style.opacity=0; }); }
@@ -22931,7 +22939,7 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
  let HS=null; const BR={h:[0,359,'Cor'],s:[15,100,'Intensidade'],l:[28,72,'Tom']};
  function pintaBar(){ const el=$('nx-cb'); if(!el) return; const a=RS.a||'#4d7cff'; if(!HS||hsl(...HS)!==a) HS=rgbHsl(a); const [h,s,l]=HS; el.style.setProperty('--h',h); el.querySelectorAll('[data-b]').forEach(b=>{ const k=b.dataset.b, [mi,ma]=BR[k], v=HS['hsl'.indexOf(k)], q=Math.max(0,Math.min(1,(v-mi)/(ma-mi))); b.style.setProperty('--p',q); b.setAttribute('aria-valuenow',Math.round(v)); if(k==='s') b.style.backgroundImage=`linear-gradient(90deg,${hsl(h,15,l)},${hsl(h,100,l)})`; if(k==='l') b.style.backgroundImage=`linear-gradient(90deg,${hsl(h,s,28)},${hsl(h,s,50)},${hsl(h,s,72)})`; }); el.style.setProperty('--cv',a); }
  (function(){ const t=$('tab-config'); if(!t) return; const op=(k,tt,l,f)=>`<div class="nx-op" data-op="${k}"><div>${tt}<em></em></div><div class="op" role="group" aria-label="${tt}"><i></i>${l.map(x=>`<button data-v="${x[0]}" aria-label="${x[1]}">${f(x)}</button>`).join('')}</div></div>`;
-  t.insertAdjacentHTML('afterbegin',`<div class="card nx-ui" id="nx-ap"><div style="font-size:14.5px;font-weight:700">Aparência</div><p style="margin:3px 0 14px;font-size:13px;color:var(--text2)">Cada mudança aparece na hora em todo o app. Só fica valendo quando você salvar.</p><div class="nx-ag2"><div class="nx-pv" aria-hidden="true"><div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>Cliente de exemplo</b><span class="badge b-ac">Novo</span></div><p style="margin:6px 0 12px;font-size:13px;color:var(--text2)">Retorno hoje · Dolphin Mini</p><div style="display:flex;gap:7px"><span class="btn btn-dark">Chamar</span><span class="btn">Abrir</span></div></div><div class="nx-pi">${[['#2F87C8','carro',205],['#f59e0b','ped',38],['#a855f7','cracha',275],['#22c55e','ag',145]].map(x=>`<span class="ini-ico" style="--ic:${x[0]};--nh:${x[2]}"><span class="ini-ib">${I(x[1])}</span></span>`).join('')}</div></div><div>${op('a','Cor de destaque',CO,x=>`<span class="nx-cor" style="background:${x[2]}">${I('ok').replace('class="tr" ','')}</span>`)}<div class="nx-cb" id="nx-cb"><p>Ou arraste para escolher qualquer cor</p>${Object.entries(BR).map(([k,x])=>`<div class="ln"><span>${x[2]}</span><div class="br ${k}" data-b="${k}" role="slider" tabindex="0" aria-label="${x[2]}" aria-valuemin="${x[0]}" aria-valuemax="${x[1]}"><i></i></div></div>`).join('')}</div>${luzHtml()}<div class="nx-vb nx-fb" id="nx-fb"><div class="tt">Imagem de fundo<em></em></div><input type="file" accept="image/*" hidden><div class="fc"><div class="fp" tabindex="0" role="img" aria-label="Prévia da imagem de fundo. Arraste ou use as setas para mudar a posição"><img alt="" draggable="false"><i></i><b></b><b></b><b></b></div><div class="fo"><label>Suavizar a foto<input type="range" data-f="bo" min="0" max="100"></label><label>Desfocar<input type="range" data-f="bd" min="0" max="100"></label></div></div><div class="fa"><button type="button" class="btn btn-dark" data-fd="e"></button><button type="button" class="btn" data-fd="x">Remover</button></div><p class="nt"></p></div>${op('n','Neon',NE,x=>`<span class="nx-nv ${x[0]}"></span>`)}${op('g','Vidro',VD,x=>`<span class="nx-gv ${x[0]}"></span>`)}<div class="nx-vb" id="nx-vb"><div class="tt">Transparência do vidro<em></em></div><div class="pv"><div class="rl" tabindex="0" aria-label="Prévia do vidro, role para ver">${['dmini','songpro','seal'].map((k,i)=>`<div class="q q${i}">${window.VIT_IMG&&VIT_IMG[k]?`<img src="${VIT_IMG[k][0]}" alt="" loading="lazy">`:''}</div><p><b>${['Dolphin Mini','Song Pro','Seal'][i]}</b>Role a prévia para ver o vidro sobre fotos e textos.</p>`).join('')}</div><div class="gl" aria-hidden="true"><span class="nx-lg">${I('busca')||'⌕'}</span><span class="nx-lg w">Buscar no app</span></div></div><div class="ln"><small>Opaco</small><input type="range" min="0" max="100" step="1" aria-label="Transparência do vidro"><small>Transparente</small></div><p class="nt"></p></div>${op('i','Ícones',IK,x=>`<span class="nx-ik ${x[0]}"><i></i><i></i><i></i></span>`)}${op('t','Tamanho do texto',TX,x=>`<span style="font-size:${x[2]}px">Aa</span>`)}${op('c','Cantos',CA,x=>`<span style="width:30px;height:20px;border:2px solid currentColor;border-radius:${x[2]/2}px"></span>`)}</div></div></div>`);
+  t.insertAdjacentHTML('afterbegin',`<div class="card nx-ui" id="nx-ap"><div style="font-size:14.5px;font-weight:700">Aparência</div><p style="margin:3px 0 14px;font-size:13px;color:var(--text2)">Cada mudança aparece na hora em todo o app. Só fica valendo quando você salvar.</p><div class="nx-ag2"><div class="nx-pv" aria-hidden="true"><div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>Cliente de exemplo</b><span class="badge b-ac">Novo</span></div><p style="margin:6px 0 12px;font-size:13px;color:var(--text2)">Retorno hoje · Dolphin Mini</p><div style="display:flex;gap:7px"><span class="btn btn-dark">Chamar</span><span class="btn">Abrir</span></div></div><div class="nx-pi">${[['#2F87C8','carro',205],['#f59e0b','ped',38],['#a855f7','cracha',275],['#22c55e','ag',145]].map(x=>`<span class="ini-ico" style="--ic:${x[0]};--nh:${x[2]}"><span class="ini-ib">${I(x[1])}</span></span>`).join('')}</div></div><div>${op('a','Cor de destaque',CO,x=>`<span class="nx-cor" style="background:${x[2]}">${I('ok').replace('class="tr" ','')}</span>`)}<div class="nx-cb" id="nx-cb"><p>Ou arraste para escolher qualquer cor</p>${Object.entries(BR).map(([k,x])=>`<div class="ln"><span>${x[2]}</span><div class="br ${k}" data-b="${k}" role="slider" tabindex="0" aria-label="${x[2]}" aria-valuemin="${x[0]}" aria-valuemax="${x[1]}"><i></i></div></div>`).join('')}</div><label class="vit-vd nx-2bt${R.classList.contains('nx-2b')?' on':''}"><input type="checkbox" role="switch" ${R.classList.contains('nx-2b')?'checked':''}><i aria-hidden="true"></i><span><b>Duas barras de atalhos</b><small>Menu compacto na lateral e barra de baixo ao mesmo tempo.</small></span></label>${luzHtml()}<div class="nx-vb nx-fb" id="nx-fb"><div class="tt">Imagem de fundo<em></em></div><input type="file" accept="image/*" hidden><div class="fc"><div class="fp" tabindex="0" role="img" aria-label="Prévia da imagem de fundo. Arraste ou use as setas para mudar a posição"><img alt="" draggable="false"><i></i><b></b><b></b><b></b></div><div class="fo"><label>Suavizar a foto<input type="range" data-f="bo" min="0" max="100"></label><label>Desfocar<input type="range" data-f="bd" min="0" max="100"></label></div></div><div class="fa"><button type="button" class="btn btn-dark" data-fd="e"></button><button type="button" class="btn" data-fd="x">Remover</button></div><p class="nt"></p></div>${op('n','Neon',NE,x=>`<span class="nx-nv ${x[0]}"></span>`)}${op('g','Vidro',VD,x=>`<span class="nx-gv ${x[0]}"></span>`)}<div class="nx-vb" id="nx-vb"><div class="tt">Transparência do vidro<em></em></div><div class="pv"><div class="rl" tabindex="0" aria-label="Prévia do vidro, role para ver">${['dmini','songpro','seal'].map((k,i)=>`<div class="q q${i}">${window.VIT_IMG&&VIT_IMG[k]?`<img src="${VIT_IMG[k][0]}" alt="" loading="lazy">`:''}</div><p><b>${['Dolphin Mini','Song Pro','Seal'][i]}</b>Role a prévia para ver o vidro sobre fotos e textos.</p>`).join('')}</div><div class="gl" aria-hidden="true"><span class="nx-lg">${I('busca')||'⌕'}</span><span class="nx-lg w">Buscar no app</span></div></div><div class="ln"><small>Opaco</small><input type="range" min="0" max="100" step="1" aria-label="Transparência do vidro"><small>Transparente</small></div><p class="nt"></p></div>${op('i','Ícones',IK,x=>`<span class="nx-ik ${x[0]}"><i></i><i></i><i></i></span>`)}${op('t','Tamanho do texto',TX,x=>`<span style="font-size:${x[2]}px">Aa</span>`)}${op('c','Cantos',CA,x=>`<span style="width:30px;height:20px;border:2px solid currentColor;border-radius:${x[2]/2}px"></span>`)}</div></div></div>`);
   { const el=$('nx-fb'), fi=el.querySelector('input[type=file]'), pv=el.querySelector('.fp'), be=el.querySelector('[data-fd=e]'); el.style.setProperty('--fr',String(Math.max(.46,Math.min(1.78,innerWidth/innerHeight)))); let rq=0; const vive=()=>{ if(!rq) rq=requestAnimationFrame(()=>{ rq=0; fundo(RS); pintaFd(); pintaPend(); }); };
    be.onclick=()=>fi.click(); el.querySelector('[data-fd=x]').onclick=()=>{ RS.b=''; vive(); };
    fi.onchange=async()=>{ const f=fi.files[0]; fi.value=''; if(!f) return; be.disabled=true; be.classList.add('lend'); try{ const x=await fdLe(f), id='f'+Date.now().toString(36), esc=R.classList.contains('dark'); FD[id]=Object.assign(x,{url:URL.createObjectURL(new Blob([x.d],{type:x.t}))}); RS.b=id; RS.bp='50 50'; RS.bd='0'; RS.bo=String(Math.round((esc?42+38*x.l:66-20*x.l)/2)*2); vive(); }catch(e){ toast(e.message==='formato'?'Este arquivo não abriu como imagem. Use JPG, PNG ou WebP.':'A imagem é grande demais para este aparelho. Tente uma menor.','err'); } be.disabled=false; be.classList.remove('lend'); };
@@ -23163,6 +23171,136 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
    if(!b._cx){ b._cx=1; let t=0; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(cxSub,80); }).observe(b,{childList:true,subtree:true}); } };
   const r1=crRender; crRender=function(){ const r=r1.apply(this,arguments); try{ cxMonta(); }catch(e){ console.warn('caixas',e); } return r; };
  }
+})();
+</script>
+<style id="sv-css">
+/* ===== MOVIMENTOS SUAVES (versão nova): entra e sai com a mesma curva, sem balanço ===== */
+html.nx{--sv:cubic-bezier(.32,.72,0,1);--sv-in:.42s;--sv-out:.3s}
+html.nx.fx-leve{--sv-in:.2s;--sv-out:.16s}
+html.nx:is(.fx-off,.sv-0){--sv-in:.01ms;--sv-out:.01ms}
+@media(prefers-reduced-motion:reduce){html.nx{--sv-in:.01ms;--sv-out:.01ms}}
+/* barra lateral compacta */
+html.nx #nx-rail#nx-rail{animation:none;opacity:0;transform:translateX(calc(-100% - 14px));transition:opacity var(--sv-out) var(--sv),transform var(--sv-in) var(--sv),display var(--sv-in) allow-discrete}
+@media(max-width:900px){
+ html.nx .main.main{transition:none}
+ html.nx.nx-mr #nx-rail#nx-rail{opacity:1;transform:none}
+ @starting-style{html.nx.nx-mr #nx-rail#nx-rail{opacity:0;transform:translateX(calc(-100% - 14px))}}
+}
+@media(min-width:901px){
+ html.nx.nx-rail #nx-rail#nx-rail{opacity:1;transform:none}
+ @starting-style{html.nx.nx-rail #nx-rail#nx-rail{opacity:0;transform:translateX(calc(-100% - 14px))}}
+ html.nx .main{transition:margin-left var(--sv-in) var(--sv)}
+ html.nx #nx-tg{transition:left var(--sv-in) var(--sv)}
+ html.nx #sidebar.sidebar{transition:opacity var(--sv-out) var(--sv),transform var(--sv-in) var(--sv),visibility var(--sv-out)}
+ html.nx.nx-rail #sidebar.sidebar{transform:translateX(-40px)}
+}
+@media(max-width:900px){
+ /* barra de baixo */
+ html.nx #nx-dock#nx-dock{transition:transform var(--sv-in) var(--sv),opacity var(--sv-out) var(--sv),display var(--sv-in) allow-discrete}
+ html.nx.nx-mr:not(.nx-2b) #nx-dock#nx-dock{transform:translateY(130%);opacity:0;pointer-events:none}
+ @starting-style{html.nx #nx-dock#nx-dock{transform:translateY(130%);opacity:0}}
+ html.nx #nx-rail#nx-rail{transition-property:opacity,transform,display,bottom}
+}
+/* janelas que abrem e fecham sem sair da página */
+html.nx .modal-overlay{transition:opacity var(--sv-out) var(--sv),display var(--sv-out) allow-discrete}
+html.nx .modal-overlay>.modal{animation:none!important;transition:transform var(--sv-in) var(--sv)}
+html.nx .modal-overlay:is([style*="display:none"],[style*="display: none"]){opacity:0;pointer-events:none}
+html.nx .modal-overlay:is([style*="display:none"],[style*="display: none"])>.modal{transform:translateY(26px) scale(.97)}
+@starting-style{html.nx .modal-overlay{opacity:0}html.nx .modal-overlay>.modal{transform:translateY(34px) scale(.96)}}
+html.nx #scrim{opacity:0;pointer-events:none;transition:opacity var(--sv-out) var(--sv),display var(--sv-out) allow-discrete}
+html.nx #scrim.on{opacity:1;pointer-events:auto}
+@starting-style{html.nx #scrim.on{opacity:0}}
+html.nx #nx-cmd{animation:none!important;opacity:0;pointer-events:none;transition:opacity var(--sv-out) var(--sv),display var(--sv-out) allow-discrete}
+html.nx #nx-cmd.on{opacity:1;pointer-events:auto}
+html.nx #nx-cmd>.nx-cx{animation:none!important;transform:translateY(18px) scale(.96);transition:transform var(--sv-in) var(--sv)}
+html.nx #nx-cmd.on>.nx-cx{transform:none}
+@starting-style{html.nx #nx-cmd.on{opacity:0}html.nx #nx-cmd.on>.nx-cx{transform:translateY(18px) scale(.96)}}
+@media(max-width:900px){html.nx #sidebar.sidebar{transition:transform var(--sv-in) var(--sv)}}
+/* cópia que só existe enquanto a janela some */
+.sv-gh,.sv-gh *{pointer-events:none!important}
+.sv-gh{animation:none!important}
+#sv-zm{position:fixed;z-index:44;pointer-events:none;transform-origin:0 0;background:color-mix(in srgb,var(--glass-solid,var(--surface)) 82%,transparent);border:1px solid color-mix(in srgb,var(--text) 22%,transparent)}
+/* atalhos do Início no tamanho da tela inicial do iPhone */
+html.nx .ini-home{--ib:72px}
+@media(max-width:640px){
+ html.nx .ini-home{--ib:clamp(60px,17.2vw,76px);row-gap:20px!important;column-gap:2px!important}
+ html.nx.nx-mr .ini-home{--ib:clamp(52px,15.8vw,70px)}
+}
+html.nx .ini-home .ini-ib{width:var(--ib);height:var(--ib);font-size:calc(var(--ib)*.48)}
+html.nx .ini-home .ini-ib svg.ic-sv{width:calc(var(--ib)*.5);height:calc(var(--ib)*.5)}
+html.nx .ini-home .ini-ico{gap:.4rem;padding-inline:0}
+html.nx .ini-home .ini-ico>b{font-size:12px;line-height:1.2}
+html.nx .ini-home .ini-ib{transition:transform .28s var(--sv),box-shadow .28s var(--sv),filter .18s}
+html.nx .ini-home .ini-ico:active .ini-ib{transform:scale(.95);filter:brightness(.82)}
+</style>
+<script id="sv-js">
+(function(){
+ const R=document.documentElement, D=document, EZ='cubic-bezier(.32,.72,0,1)';
+ if(!R.classList.contains('nx')||!Element.prototype.animate) return;
+ const calmo=()=>{ try{ return R.classList.contains('fx-off')||matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }, leve=()=>R.classList.contains('fx-leve');
+ /* onde foi o último toque: é de lá que a janela cresce e para lá que ela volta */
+ let P={x:innerWidth/2,y:60,t:0,ic:null}; const orig={};
+ addEventListener('pointerdown',e=>{ const ic=e.target.closest&&e.target.closest('.ini-home .ini-ico'); P={x:e.clientX,y:e.clientY,t:Date.now(),ic:ic?ic.dataset.k:null}; },{capture:true,passive:true});
+ const ID=/^(tema-menu|nt-drop|nx-fly|pd-ov|pe-ov|lv-ov|lt-ov|cf-ov|lc-ov|bap-ov|nf-mo|nf-co|nf-av|nov-ed|ini-mini|ini-pop|lg-aj)$/, MENU=/^(tema-menu|nt-drop|nx-fly|lg-aj)$/;
+ /* 1. menus e janelas criados/retirados da página */
+ let vivos=0; const g0=D.getElementById;
+ D.getElementById=function(i){ const e=g0.call(D,i); if(!vivos||!e||!e.closest('.sv-gh')) return e; return [...D.querySelectorAll('#'+CSS.escape(i))].find(x=>!x.closest('.sv-gh'))||null; };
+ const mata=g=>{ if(!g._sv) return; g._sv=0; vivos--; g.remove(); };
+ const origem=(el,x,y)=>{ const b=el.getBoundingClientRect(); return b.width?Math.max(0,Math.min(b.width,x-b.left))+'px '+Math.max(0,Math.min(b.height,y-b.top))+'px':'50% 0'; };
+ const painel=el=>el.firstElementChild||el;
+ function entra(el){
+  const m=MENU.test(el.id), a=el.id==='nx-fly'&&el.classList.contains('dica');
+  D.querySelectorAll('.sv-gh').forEach(g=>{ if(g.id===el.id) mata(g); });
+  if(el._svN){ return; }
+  const o=origem(m?el:painel(el),P.x,P.y), t=leve()?{}:null; orig[el.id]=o;
+  if(m){ el.style.transformOrigin=o; el.animate([{opacity:0,transform:t?'none':'scale('+(a?.94:.86)+')'},{opacity:1,offset:.55},{opacity:1,transform:'none'}],{duration:t?160:a?200:380,easing:EZ}); }
+  else{ el.animate([{opacity:0},{opacity:1}],{duration:t?160:260,easing:'ease-out'}); if(!t&&painel(el)!==el) painel(el).animate([{transform:'translateY(30px) scale(.95)'},{transform:'none'}],{duration:420,easing:EZ}); }
+ }
+ function sai(el,pai,prox){
+  const g=el.cloneNode(true); g.querySelectorAll('iframe,video,script').forEach(x=>x.remove());
+  g.classList.add('sv-gh'); g.setAttribute('aria-hidden','true'); g.inert=true; g._sv=1; vivos++;
+  pai.insertBefore(g,prox&&prox.parentNode===pai?prox:null);
+  try{ const A=[el,...el.querySelectorAll('*')],B=[g,...g.querySelectorAll('*')]; if(A.length===B.length&&A.length<1500) A.forEach((x,i)=>{ if(x._svT) B[i].scrollTop=x._svT; }); }catch(e){}
+  const m=MENU.test(el.id), t=leve(), d=t?130:m?230:260, f={duration:d,easing:EZ,fill:'forwards'};
+  if(m){ g.style.transformOrigin=orig[el.id]||'50% 0'; g.animate([{opacity:1,transform:'none'},{opacity:0,transform:t?'none':'scale(.9)'}],f); }
+  else if(el.classList.contains('toast')) g.animate([{opacity:1,transform:'none'},{opacity:0,transform:t?'none':'translateY(10px) scale(.97)'}],f);
+  else{ g.animate([{opacity:1},{opacity:0}],f); if(!t&&painel(g)!==g) painel(g).animate([{transform:'none'},{transform:'translateY(22px) scale(.96)'}],f); }
+  setTimeout(()=>mata(g),d);
+ }
+ D.addEventListener('scroll',e=>{ const x=e.target; if(x.nodeType===1&&x.closest('.pd-ov,[id$="-ov"],#tema-menu,#nt-drop')) x._svT=x.scrollTop; },{capture:true,passive:true});
+ new MutationObserver(L=>{ if(calmo()||D.hidden) return; const nov=[],vel=[];
+  for(const m of L){ m.addedNodes.forEach(n=>{ if(n.nodeType===1&&n.id&&!n._sv&&ID.test(n.id)) nov.push(n); }); m.removedNodes.forEach(n=>{ if(n.nodeType===1&&n._sv===undefined&&n.id&&ID.test(n.id)) vel.push([n,m]); }); }
+  for(const n of nov){ if(!n.isConnected) continue; if(vel.some(v=>v[0].id===n.id)){ n._svN=1; continue; } entra(n); }
+  for(const [n,m] of vel){ if(n.isConnected||nov.some(x=>x.isConnected&&x.id===n.id)||!orig[n.id]) continue; sai(n,m.target,null); }
+ }).observe(D.body,{childList:true});
+ const tw=g0.call(D,'toast'); tw&&new MutationObserver(L=>{ if(!calmo()) L.forEach(m=>m.removedNodes.forEach(n=>{ if(n.nodeType===1&&n._sv===undefined) sai(n,tw,m.nextSibling); })); }).observe(tw,{childList:true});
+ /* 2. o conteúdo acompanha a barra lateral */
+ const M=D.querySelector('.main'); const est=()=>R.classList.contains('nx-mr')+'|'+R.classList.contains('nx-rail'); let mr=est(), x0=M?M.getBoundingClientRect().left:0;
+ const mede=()=>{ if(M) x0=M.offsetLeft; }; setTimeout(mede,1500); addEventListener('resize',mede,{passive:true});
+ new MutationObserver(()=>{ const a=est(); if(a===mr||!M) return; mr=a; const v=x0; mede(); const dx=v-x0; if(!dx||innerWidth>900||calmo()||leve()) return;
+  [...M.children].forEach(c=>c.animate([{transform:'translateX('+dx+'px)'},{transform:'none'}],{duration:420,easing:EZ}));
+ }).observe(R,{attributes:true,attributeFilter:['class']});
+ /* 3. abrir área cresce do ícone; voltar ao Início recolhe para ele */
+ const icone=k=>{ const e=k&&D.querySelector('#tab-inicio .ini-home .ini-ico[data-k="'+k+'"] .ini-ib'); if(!e) return null; const b=e.getBoundingClientRect(); return b.width&&b.bottom>0&&b.top<innerHeight?b:null; };
+ const raio=()=>innerWidth<901?26:20;
+ function voo(b,abre){ const o=g0.call(D,'sv-zm'); o&&o.remove(); const c=M.getBoundingClientRect(), W=c.width, H=innerHeight, z=D.createElement('div'); z.id='sv-zm'; z.setAttribute('aria-hidden','true');
+  z.style.cssText='left:'+c.left+'px;top:0;width:'+W+'px;height:'+H+'px'; const s=b.width/W, sy=b.height/H, pq='translate('+(b.left-c.left)+'px,'+b.top+'px) scale('+s+','+sy+')', rp=(b.width*.27/s)+'px / '+(b.width*.27/sy)+'px', gr=raio()+'px / '+raio()+'px';
+  D.body.append(z); const a=z.animate(abre?[{transform:pq,borderRadius:rp,opacity:.95},{opacity:.7,offset:.45},{transform:'none',borderRadius:gr,opacity:0}]:[{transform:'none',borderRadius:gr,opacity:.6},{opacity:.75,offset:.5},{transform:pq,borderRadius:rp,opacity:0}],{duration:abre?440:420,easing:EZ,fill:'forwards'}); a.onfinish=a.oncancel=()=>z.remove(); }
+ const st=setTab; let ult=null;
+ window.svAba=true;
+ setTab=function(t){ const de=typeof abaAtual==='string'?abaAtual:null, ic=(P.ic&&Date.now()-P.t<1600)?P.ic:null, b=ic&&de==='inicio'?icone(ic):null; P.ic=null;
+  const r=st.apply(this,arguments);
+  try{ const k=abaAtual, d=g0.call(D,'tab-'+k); if(!d||calmo()||D.hidden||k===de&&t!==k) return r;
+   if(k===de) return r;
+   if(leve()){ d.animate([{opacity:0},{opacity:1}],{duration:150}); return r; }
+   if(b&&k!=='inicio'){ ult=ic; voo(b,true); const c=d.getBoundingClientRect(); d.style.transformOrigin=(b.left+b.width/2-c.left)+'px '+(b.top+b.height/2-c.top)+'px'; const a=d.animate([{opacity:0,transform:'scale(.86)'},{opacity:.35,offset:.35},{opacity:1,transform:'none'}],{duration:440,easing:EZ}); a.onfinish=a.oncancel=()=>{ d.style.transformOrigin=''; }; }
+   else if(k==='inicio'){ const v=icone(ult||de); if(v) voo(v,false); ult=null; d.style.transformOrigin='50% '+Math.round(innerHeight*.4)+'px'; const a=d.animate([{opacity:0,transform:'scale(1.05)'},{opacity:1,transform:'none'}],{duration:420,easing:EZ}); a.onfinish=a.oncancel=()=>{ d.style.transformOrigin=''; }; }
+   else d.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZ});
+  }catch(e){ console.warn('suave',e); } return r; };
+ /* 4. blocos que abrem e fecham no Início: a altura desliza */
+ D.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#nx-ag .ct'), el=b&&g0.call(D,'nx-ag'); if(!el||calmo()) return; const h=el.offsetHeight;
+  requestAnimationFrame(()=>{ const h2=el.offsetHeight; if(h===h2) return; el.style.overflow='clip'; const a=el.animate([{height:h+'px'},{height:h2+'px'}],{duration:leve()?160:380,easing:EZ}); a.onfinish=a.oncancel=()=>{ el.style.overflow=''; }; });
+ },true);
 })();
 </script>
 </body>
