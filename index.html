@@ -18767,7 +18767,7 @@ html.aurora.au-l :is(.cc-hero,.rc-hero,.ba-hero,.at-hero,.mn-hero,.gn-top){backg
   border:1px solid rgba(var(--nxr,120,155,255),.35)!important;box-shadow:0 22px 46px -28px rgba(var(--nxr,58,99,245),.6),inset 0 1px 0 rgba(255,255,255,.3)!important;color:#fff}
 html.aurora.au-l .lv-hj.no{background:linear-gradient(135deg,#1d3596,rgb(var(--nxrd,49,87,240)))!important}
 html.aurora.au-l :is(.in-tb,.fb-fl) button.on{background:linear-gradient(180deg,#628fff,rgb(var(--nxr,58,99,245)));color:#fff;border-color:rgb(var(--nxr,58,99,245))}
-html.aurora.au-l.fx-leve,html.aurora.au-l.fx-off{--surface:rgba(255,255,255,.97);--tm-bg:#fff}
+html.aurora.au-l.fx-leve:not(.nx),html.aurora.au-l.fx-off:not(.nx){--surface:rgba(255,255,255,.97);--tm-bg:#fff}
 </style>
 <style id="tm-css">/* ===== Aparência e desempenho ===== */
 /* 1) sem animação duplicada: no Aurora, a entrada é só a dele */
@@ -18776,20 +18776,20 @@ html.aurora .fx-luz{display:none!important}
 /* 2) modo LEVE: corta o que mais pesa (desfoque de vidro, fundo animado, brilhos) e encurta o resto */
 html.fx-leve *,html.fx-leve *::before,html.fx-leve *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.fx-leve body::before{animation:none!important}
-html.fx-leve body::after{display:none!important}
+html.fx-leve:not(.nx) body::after{display:none!important}
 html.fx-leve .fx-luz,html.fx-leve #fx-ripple{display:none!important}
 html.fx-leve .fx-entra,html.fx-leve .nf-grid>.nf-card,html.fx-leve .cg-card,html.fx-leve .cg-pt,html.fx-leve .cb-st,html.fx-leve .at-st,html.fx-leve .at-dqc{animation:none!important}
 html.fx-leve .at-dqc::after,html.fx-leve .cg-pin{animation:none!important}
 html.fx-leve .nf-card:hover,html.fx-leve .nf-ln:hover,html.fx-leve .cg-card:hover,html.fx-leve .cg-pt:hover{transform:none!important}
-html.aurora.fx-leve{--surface:hsl(var(--nxh,225.714) calc(63.636%*var(--nxs,1)) 12.941% / .94);--surface2:rgba(var(--nxr,120,150,255),.06)}
+html.aurora.fx-leve:not(.nx){--surface:hsl(var(--nxh,225.714) calc(63.636%*var(--nxs,1)) 12.941% / .94);--surface2:rgba(var(--nxr,120,150,255),.06)}
 html.fx-leve:not(.aurora).vidro{--surface:rgba(255,255,255,.96)}
 html.fx-leve.dark:not(.aurora).vidro{--surface:hsl(var(--nxh,220.000) calc(31.034%*var(--nxs,1)) 11.373% / .96)}
 /* 3) modo SEM ANIMAÇÕES na interface (os esquemas da Tecnologia continuam animados: são conteúdo) */
 html.fx-off *:not(.lvx *):not(.dmx *):not(.cg-svg *):not(.cg-ar *):not(.btx *):not(.btx):not(.bt0),html.fx-off *:not(.lvx *):not(.dmx *):not(.btx *)::before,html.fx-off *:not(.lvx *):not(.dmx *)::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
-html.fx-off *,html.fx-off *::before,html.fx-off *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.fx-off body::before{animation:none!important}html.fx-off body::after{display:none!important}
+html.fx-off:not(.nx) *,html.fx-off:not(.nx) *::before,html.fx-off:not(.nx) *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.fx-off body::before{animation:none!important}html.fx-off:not(.nx) body::after{display:none!important}
 html.fx-off .fx-luz,html.fx-off #fx-ripple{display:none!important}
-html.aurora.fx-off{--surface:hsl(var(--nxh,225.714) calc(63.636%*var(--nxs,1)) 12.941% / .96)}
+html.aurora.fx-off:not(.nx){--surface:hsl(var(--nxh,225.714) calc(63.636%*var(--nxs,1)) 12.941% / .96)}
 /* menu de aparência */
 .tm-cc{width:min(340px,calc(100vw - 16px))!important;padding:12px!important}
 .tm-h{font-size:10.5px;font-weight:800;letter-spacing:.09em;color:var(--text3);margin:2px 2px 8px}
@@ -18808,7 +18808,7 @@ html.aurora.fx-off{--surface:hsl(var(--nxh,225.714) calc(63.636%*var(--nxs,1)) 1
 .tm-seg button span{font-size:15px}.tm-seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 
 /* leve/nenhuma: painéis que dependiam do desfoque ficam sólidos (sem texto vazando) */
-html:is(.fx-leve,.fx-off) :is(.tema-menu,.lg-cc,.tm-cc,.sidebar,.topbar){background:var(--tm-bg)!important}
+html:is(.fx-leve,.fx-off:not(.nx)) :is(.tema-menu,.lg-cc,.tm-cc,.sidebar,.topbar){background:var(--tm-bg)!important}
 html{--tm-bg:#fff}html.dark{--tm-bg:hsl(var(--nxh,220.000) calc(31.034%*var(--nxs,1)) 11.373%)}html.noir{--tm-bg:#000}html.aurora{--tm-bg:hsl(var(--nxh,224.286) calc(63.636%*var(--nxs,1)) 12.941%)}
 .tm-cc{background:var(--tm-bg)!important}
 @media(max-width:600px){#tema-menu.tm-cc{left:8px!important;right:8px!important;width:auto!important;max-width:none!important}}
@@ -22171,7 +22171,7 @@ html.nx :is(#nx-rail,#nx-dock,#nx-cmd,#nx-fly,#nx-ctx,#nx-ap,#nx-pend,#nx-ag,#nx
 html.nx svg.nxi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 html.nx .nx-ui :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .nx-vd{background:linear-gradient(180deg,color-mix(in srgb,#fff 9%,var(--nx-gl)),var(--nx-gl));-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);border:1px solid var(--nx-ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 44px -18px hsl(var(--nxh,224.000) calc(100.000%*var(--nxs,1)) 5.882% / .55)}
-html.nx.fx-leve .nx-vd,html.nx.fx-off .nx-vd{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--nx-gs)}
+html.nx.fx-leve .nx-vd{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--nx-gs)}
 @media(prefers-reduced-transparency:reduce){.nx-vd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--nx-gs)!important}}
 
 /* barra recolhida */
@@ -22512,12 +22512,12 @@ html.nx[data-nxg=x].aurora.au-l{--eg-l:#fff;--eg-m:rgba(255,255,255,.85);--eg-f:
 html.nx[data-nxg=x].aurora body::before{background:radial-gradient(24% 30% at 20% 30%,rgba(var(--nxrl,120,160,255),.24),transparent 72%),radial-gradient(30% 26% at 58% 20%,rgba(var(--nxr,77,124,255),.40),transparent 72%),radial-gradient(26% 30% at 80% 52%,rgba(var(--nxrl,120,160,255),.24),transparent 72%),radial-gradient(30% 30% at 70% 80%,rgba(16,185,170,.28),transparent 72%),radial-gradient(34% 34% at 22% 84%,rgba(var(--nxr,37,78,255),.36),transparent 72%)}
 html.nx[data-nxg=x].aurora.au-l body::before{background:radial-gradient(24% 30% at 20% 30%,rgba(var(--nxr,110,150,255),.34),transparent 72%),radial-gradient(30% 26% at 58% 20%,rgba(var(--nxrl,120,160,255),.55),transparent 72%),radial-gradient(26% 30% at 80% 52%,rgba(var(--nxr,110,150,255),.26),transparent 72%),radial-gradient(30% 30% at 70% 80%,rgba(20,190,175,.32),transparent 72%),radial-gradient(34% 34% at 22% 84%,rgba(var(--nxrl,120,160,255),.6),transparent 72%)}
 /* barras: vidro grosso */
-html.nx[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) :is(.sidebar,.topbar,#nx-dock,#nx-rail){background:var(--eg-sh),color-mix(in srgb,var(--bg) 42%,transparent)!important;border:1px solid var(--eg-b);-webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.05)!important;backdrop-filter:blur(16px) saturate(1.9) brightness(1.05)!important;box-shadow:inset 0 1px 0 var(--eg-l),inset 1px 0 0 var(--eg-m),inset 0 -1px 0 var(--eg-m),inset 0 0 24px var(--eg-f),var(--eg-s)}
-html.nx[data-nxg=x].aurora.au-l:not(.fx-leve):not(.fx-off) :is(.sidebar,.topbar,#nx-dock,#nx-rail){background:var(--eg-sh),rgba(255,255,255,.42)!important}
-html.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) .sidebar.sidebar{backdrop-filter:url(#lq-sb) blur(7px) saturate(1.9) brightness(1.05)!important}
-html.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) .topbar.topbar{backdrop-filter:url(#lq-tb) blur(7px) saturate(1.9) brightness(1.05)!important}
-html.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) #nx-rail#nx-rail{backdrop-filter:url(#lq-rl) blur(7px) saturate(1.9) brightness(1.05)!important}
-html.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) #nx-dock#nx-dock{backdrop-filter:url(#lq-dk) blur(7px) saturate(1.9) brightness(1.05)!important}
+html.nx[data-nxg=x].aurora:not(.fx-leve) :is(.sidebar,.topbar,#nx-dock,#nx-rail){background:var(--eg-sh),color-mix(in srgb,var(--bg) 42%,transparent)!important;border:1px solid var(--eg-b);-webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.05)!important;backdrop-filter:blur(16px) saturate(1.9) brightness(1.05)!important;box-shadow:inset 0 1px 0 var(--eg-l),inset 1px 0 0 var(--eg-m),inset 0 -1px 0 var(--eg-m),inset 0 0 24px var(--eg-f),var(--eg-s)}
+html.nx[data-nxg=x].aurora.au-l:not(.fx-leve) :is(.sidebar,.topbar,#nx-dock,#nx-rail){background:var(--eg-sh),rgba(255,255,255,.42)!important}
+html.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve) .sidebar.sidebar{backdrop-filter:url(#lq-sb) blur(7px) saturate(1.9) brightness(1.05)!important}
+html.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve) .topbar.topbar{backdrop-filter:url(#lq-tb) blur(7px) saturate(1.9) brightness(1.05)!important}
+html.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve) #nx-rail#nx-rail{backdrop-filter:url(#lq-rl) blur(7px) saturate(1.9) brightness(1.05)!important}
+html.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve) #nx-dock#nx-dock{backdrop-filter:url(#lq-dk) blur(7px) saturate(1.9) brightness(1.05)!important}
 /* cartões e caixas: aresta com luz e brilho diagonal */
 html.nx[data-nxg=x].aurora :is(.card,.kpi,.gn,.cli,.veic,.funil-et,.nf-pn,.mn-it,.mn-top,.ini-c,.cc-card,.p-card,.cg-card,.pr-it,.sd-sec,.pd-sec,.rt-et,.fu-est,.cx,.vt-g):not(.cx .card){background:radial-gradient(420px circle at var(--mx,-600px) var(--my,-600px),rgba(var(--nxrl,140,170,255),.16),transparent 46%),var(--eg-sh),color-mix(in srgb,var(--bg) 34%,rgba(var(--nxr,120,155,255),.05));border-color:var(--eg-b);box-shadow:inset 0 1px 0 var(--eg-l),inset 1px 0 0 var(--eg-m),inset 0 -1px 0 var(--eg-f),inset 0 0 26px var(--eg-f),var(--eg-s)}
 html.nx[data-nxg=x].aurora.au-l :is(.card,.kpi,.gn,.cli,.veic,.funil-et,.nf-pn,.mn-it,.mn-top,.ini-c,.cc-card,.p-card,.cg-card,.pr-it,.sd-sec,.pd-sec,.rt-et,.fu-est,.cx,.vt-g):not(.cx .card){background:var(--eg-sh),rgba(255,255,255,.52)}
@@ -22525,7 +22525,7 @@ html.nx[data-nxg=x].aurora.au-l :is(.card,.kpi,.gn,.cli,.veic,.funil-et,.nf-pn,.
 html.nx[data-nxg=x].aurora .ini-ib.ini-ib.ini-ib.ini-ib{border-color:var(--eg-b)!important;box-shadow:inset 0 1px 0 var(--eg-l),inset 1px 0 0 var(--eg-m),inset 0 -1px 0 var(--eg-m),inset 0 0 14px var(--eg-f),0 16px 28px -16px rgba(0,0,0,.8)!important}
 html.nx[data-nxg=x].aurora.dark[data-ic=linha] .ini-ib.ini-ib.ini-ib.ini-ib.ini-ib{background:linear-gradient(135deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.07) 34%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.13) 100%)!important}
 /* janelas */
-html.nx[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) .modal{background:var(--eg-sh),color-mix(in srgb,var(--bg) 82%,transparent);border-color:var(--eg-b);box-shadow:inset 0 1px 0 var(--eg-l),inset 1px 0 0 var(--eg-m),inset 0 0 30px var(--eg-f),0 40px 90px -30px rgba(0,0,0,.85)}
+html.nx[data-nxg=x].aurora:not(.fx-leve) .modal{background:var(--eg-sh),color-mix(in srgb,var(--bg) 82%,transparent);border-color:var(--eg-b);box-shadow:inset 0 1px 0 var(--eg-l),inset 1px 0 0 var(--eg-m),inset 0 0 30px var(--eg-f),0 40px 90px -30px rgba(0,0,0,.85)}
 
 /* ===== blocos em tons ===== */
 html.nx :is(.vt-q,.vs-i,.nx-at>button,.hc-i,.kpi,.funil-et,.fu-fase,.cpv-mb,.ct-mr,.lv-hud>div,.t-f,.ec-m,.ec-c,.ec-c2,.an-fs,.an-rb,.an-vc>label,.an-kp>div,.an-dm>div,.sol-ks>div,.sol-kp>div,.sol-ch,.rc-flow>div,.ia-cmd,.pr-nav>button:not(.on),.cx,.in-kp>div,.lv-kp>div:not(.big),.se-pv>div,.co-t,.pl,.z-par):nth-child(12n+1){--tn:205}
@@ -22658,7 +22658,7 @@ html.nx[data-nxn=x] .ini-ico:is(:hover,:active,:focus-visible) .ini-ib.ini-ib::b
 html.nx[data-nxn=x] .topbar::after,html.nx[data-nxn=x] #nx-dock::after{content:"";position:absolute;inset:-1px;padding:1.5px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--na),transparent 0 8%,var(--n1) 20%,var(--n2) 30%,transparent 42% 58%,var(--n3) 70%,var(--n2) 80%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:neGira 9s linear infinite}
 html.nx[data-nxn=x]:not(.aurora) .topbar::after{display:none}
 @keyframes neGira{to{--na:360deg}}
-html.nx[data-nxn=x][data-nxg=x].aurora.dark:not(.fx-leve):not(.fx-off) :is(.topbar,#nx-dock,#nx-rail,.sidebar){box-shadow:inset 0 1px 0 var(--eg-l),inset 0 -1px 0 var(--eg-m),inset 0 0 24px var(--eg-f),0 0 30px -10px hsl(200 100% 58%/.75),0 0 44px -14px hsl(300 100% 62%/.6)}
+html.nx[data-nxn=x][data-nxg=x].aurora.dark:not(.fx-leve) :is(.topbar,#nx-dock,#nx-rail,.sidebar){box-shadow:inset 0 1px 0 var(--eg-l),inset 0 -1px 0 var(--eg-m),inset 0 0 24px var(--eg-f),0 0 30px -10px hsl(200 100% 58%/.75),0 0 44px -14px hsl(300 100% 62%/.6)}
 html.nx[data-nxn=x] #nx-rail{border-color:color-mix(in srgb,var(--n1) 48%,transparent)!important}
 /* menu ativo e busca */
 html.nx[data-nxn=x] .nx-rb.on{color:var(--n1);background:color-mix(in srgb,var(--n1) 15%,transparent);box-shadow:inset 0 0 0 1.5px var(--n1),inset 0 0 14px color-mix(in srgb,var(--n1) 26%,transparent),0 0 20px -3px var(--n1)}html.nx[data-nxn=x] .nx-rb.on::before{background:var(--n3);box-shadow:0 0 10px var(--n3)}html.nx[data-nxn=x] :is(.nx-rb.on,.nx-db.on) svg{filter:drop-shadow(0 0 5px var(--n1))}html.nx[data-nxn=x] .nx-rb:hover{color:var(--n1)}
@@ -22686,12 +22686,12 @@ html.nx:is(.fx-leve,.fx-off)[data-nxn=x] :is(.topbar,#nx-dock)::after,html.nx:is
 html.nx[data-nxg=x]{--vk:var(--bg);--vg:0 0 0 0 transparent;--rim:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 1.5px 1px -.5px rgba(255,255,255,.8),inset 0 -1.5px 1px -.5px rgba(255,255,255,.42),inset 9px 0 13px -11px rgba(255,255,255,.75),inset -9px 0 13px -11px rgba(255,255,255,.6);--vsh:linear-gradient(135deg,rgba(255,255,255,.13),transparent 20% 82%,rgba(255,255,255,.09))}
 html.nx[data-nxg=x].aurora.au-l{--vk:#fff;--rim:inset 0 0 0 .5px rgba(255,255,255,.9),inset 0 1.5px 1px -.5px #fff,inset 0 -1.5px 1px -.5px #fff,inset 0 0 14px rgba(255,255,255,.5),0 0 0 .5px rgba(30,50,110,.16);--vsh:linear-gradient(135deg,rgba(255,255,255,.4),transparent 26% 76%,rgba(255,255,255,.26))}
 html.nx[data-nxg=x][data-nxn=x].dark{--vg:0 0 30px -10px hsl(200 100% 58%/.75),0 0 44px -14px hsl(300 100% 62%/.6)}
-html.nx.nx.nx.nx.nx[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) :is(.sidebar,.topbar,#nx-dock,#nx-rail,.nx-lg){background:var(--vsh),color-mix(in srgb,var(--vk) var(--gkb),transparent)!important;-webkit-backdrop-filter:blur(var(--gb)) saturate(1.8) brightness(var(--vl,.86))!important;backdrop-filter:blur(var(--gb)) saturate(1.8) brightness(var(--vl,.86))!important;box-shadow:var(--rim),var(--vg),0 18px 40px -22px rgba(0,0,0,.7)}
+html.nx.nx.nx.nx.nx[data-nxg=x].aurora:not(.fx-leve) :is(.sidebar,.topbar,#nx-dock,#nx-rail,.nx-lg){background:var(--vsh),color-mix(in srgb,var(--vk) var(--gkb),transparent)!important;-webkit-backdrop-filter:blur(var(--gb)) saturate(1.8) brightness(var(--vl,.86))!important;backdrop-filter:blur(var(--gb)) saturate(1.8) brightness(var(--vl,.86))!important;box-shadow:var(--rim),var(--vg),0 18px 40px -22px rgba(0,0,0,.7)}
 html.nx[data-nxg=x].au-l{--vl:1.06}
-html.nx.nx.nx.nx.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) .sidebar.sidebar:not(#_):not(#_2){backdrop-filter:url(#lq-sb) blur(var(--gb1)) saturate(1.8) brightness(var(--vl,.86))!important}
-html.nx.nx.nx.nx.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) .topbar.topbar:not(#_):not(#_2){backdrop-filter:url(#lq-tb) blur(var(--gb1)) saturate(1.8) brightness(var(--vl,.86))!important}
-html.nx.nx.nx.nx.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) #nx-rail#nx-rail{backdrop-filter:url(#lq-rl) blur(var(--gb1)) saturate(1.8) brightness(var(--vl,.86))!important}
-html.nx.nx.nx.nx.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) #nx-dock#nx-dock:not(#_):not(#_2){backdrop-filter:url(#lq-dk) blur(var(--gb1)) saturate(1.8) brightness(var(--vl,.86))!important}
+html.nx.nx.nx.nx.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve) .sidebar.sidebar:not(#_):not(#_2){backdrop-filter:url(#lq-sb) blur(var(--gb1)) saturate(1.8) brightness(var(--vl,.86))!important}
+html.nx.nx.nx.nx.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve) .topbar.topbar:not(#_):not(#_2){backdrop-filter:url(#lq-tb) blur(var(--gb1)) saturate(1.8) brightness(var(--vl,.86))!important}
+html.nx.nx.nx.nx.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve) #nx-rail#nx-rail{backdrop-filter:url(#lq-rl) blur(var(--gb1)) saturate(1.8) brightness(var(--vl,.86))!important}
+html.nx.nx.nx.nx.nx.nx-lq[data-nxg=x].aurora:not(.fx-leve) #nx-dock#nx-dock:not(#_):not(#_2){backdrop-filter:url(#lq-dk) blur(var(--gb1)) saturate(1.8) brightness(var(--vl,.86))!important}
 /* texto e ícones das barras continuam legíveis sobre qualquer fundo */
 html.nx[data-nxg=x].aurora :is(.topbar,#nx-dock,#nx-rail,.sidebar,.nx-lg){text-shadow:0 0 3px var(--vk),0 0 9px var(--vk),0 1px 2px var(--vk)}html.nx[data-nxg=x].aurora :is(.topbar,#nx-dock,#nx-rail) :is(.btn-dark,.nx-dm){text-shadow:none}
 html.nx[data-nxg=x].aurora:not([data-nxn=x]) :is(.nx-db,.nx-rb) svg,html.nx[data-nxg=x].aurora :is(.nx-db:not(.on),.nx-rb:not(.on),.menu-btn,.tb-ic) svg{filter:drop-shadow(0 0 2px var(--vk)) drop-shadow(0 0 5px var(--vk))}
@@ -22699,8 +22699,8 @@ html.nx[data-nxg=x].aurora :is(.nx-db,.nx-rb){color:var(--text)}
 /* cartões, janelas e menus */
 html.nx.nx.nx[data-nxg=x].aurora :is(.card,.kpi,.gn,.cli,.veic,.funil-et,.nf-pn,.mn-it,.mn-top,.ini-c,.cc-card,.p-card,.cg-card,.pr-it,.sd-sec,.pd-sec,.rt-et,.fu-est,.cx,.vt-g):not(.cx .card){background:radial-gradient(420px circle at var(--mx,-600px) var(--my,-600px),rgba(var(--nxrl,140,170,255),.16),transparent 46%),var(--vsh),color-mix(in srgb,var(--vk) var(--gkc),rgba(255,255,255,.035))}
 html.nx.nx.nx[data-nxg=x].aurora.au-l :is(.card,.kpi,.gn,.cli,.veic,.funil-et,.nf-pn,.mn-it,.mn-top,.ini-c,.cc-card,.p-card,.cg-card,.pr-it,.sd-sec,.pd-sec,.rt-et,.fu-est,.cx,.vt-g):not(.cx .card){background:var(--vsh),rgba(255,255,255,var(--gca))}
-html.nx.nx.nx[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) .modal{background:var(--vsh),color-mix(in srgb,var(--bg) var(--gkm),transparent);box-shadow:var(--rim),0 40px 90px -30px rgba(0,0,0,.85)}
-html.nx.nx.nx[data-nxg=x].aurora:not(.fx-leve):not(.fx-off) :is(#nx-fly,#nx-pend,.tm-cc){background:var(--vsh),color-mix(in srgb,var(--bg) var(--gkf),transparent)!important;-webkit-backdrop-filter:blur(var(--gb2)) saturate(1.8)!important;backdrop-filter:blur(var(--gb2)) saturate(1.8)!important;box-shadow:var(--rim),0 24px 60px -20px rgba(0,0,0,.7)!important}
+html.nx.nx.nx[data-nxg=x].aurora:not(.fx-leve) .modal{background:var(--vsh),color-mix(in srgb,var(--bg) var(--gkm),transparent);box-shadow:var(--rim),0 40px 90px -30px rgba(0,0,0,.85)}
+html.nx.nx.nx[data-nxg=x].aurora:not(.fx-leve) :is(#nx-fly,#nx-pend,.tm-cc){background:var(--vsh),color-mix(in srgb,var(--bg) var(--gkf),transparent)!important;-webkit-backdrop-filter:blur(var(--gb2)) saturate(1.8)!important;backdrop-filter:blur(var(--gb2)) saturate(1.8)!important;box-shadow:var(--rim),0 24px 60px -20px rgba(0,0,0,.7)!important}
 /* controle em Ajustes */
 .nx-vb{margin-bottom:16px}.nx-vb .tt{display:flex;justify-content:space-between;font-size:13px;font-weight:650;margin-bottom:7px}.nx-vb em{font-style:normal;color:var(--accent-text)}
 .nx-vb .pv{position:relative;height:210px;border-radius:calc(20px*var(--rk,1));overflow:hidden;border:1px solid var(--border);isolation:isolate}.nx-vb .rl{height:100%;overflow-y:auto;overscroll-behavior:contain;background:#e9e5dc;color:#141414;scrollbar-width:none}.nx-vb .rl::-webkit-scrollbar{display:none}
@@ -22966,7 +22966,7 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
  const nm=(l,v)=>(l.find(x=>x[0]===v)||l[0])[1];
  function pintaAp(){ const el=$('nx-ap'); if(!el) return; el.querySelectorAll('[data-op]').forEach(o=>{ const k=o.dataset.op, l={a:CO,t:TX,c:CA,i:IK,g:VD,n:NE,nc:NC}[k], y=k==='i'?icEf(RS):RS[k], i=l.findIndex(x=>x[0]===y); o.querySelector('em').textContent=i<0?'Sua cor · '+y.toUpperCase():l[i][1]; const B=[...o.querySelectorAll('.op button')]; B.forEach((b,j)=>b.setAttribute('aria-pressed',j===i)); const m=o.querySelector('.op>i'); m.style.opacity=i<0?0:1; if(i>=0&&B[i].offsetWidth){ m.style.width=B[i].offsetWidth+'px'; m.style.transform=`translateX(${B[i].offsetLeft}px)`; } }); pintaBar(); pintaNc(); pintaVid(); pintaFd(); }
  function pintaFd(){ const el=$('nx-fb'); if(!el) return; const f=RS.b&&FD[RS.b]; el.classList.toggle('tem',!!f); el.querySelector('.tt em').textContent=f?f.w+' × '+f.h:'Nenhuma'; const i=el.querySelector('.fp img'); if(f){ if(i.src!==f.url) i.src=f.url; } else i.removeAttribute('src'); el.querySelectorAll('input[type=range]').forEach(x=>{ const v=RS[x.dataset.f]; if(x.value!==v) x.value=v; x.style.setProperty('--p',v+'%'); }); el.querySelector('.nt').textContent=!f?'Use uma foto do seu aparelho. Ela fica só neste aparelho e não vai para os links dos clientes.':f.p?'Esta foto é menor que a tela e pode perder nitidez. Uma maior fica melhor.':'Arraste a prévia para escolher a parte da foto que aparece.'; }
- function pintaVid(){ const b=$('nx-vb'); if(!b) return; const x=b.querySelector('input'), c=R.classList; if(x.value!==RS.v) x.value=RS.v; x.style.setProperty('--p',RS.v+'%'); b.querySelector('em').textContent=RS.g==='x'?RS.v+'%':'desligada'; const nt=b.querySelector('.nt'); nt.textContent=!c.contains('aurora')?'Vale nos temas Aurora e Aurora claro.':c.contains('fx-leve')||c.contains('fx-off')?'As animações estão no modo leve, que desliga o vidro. Mude para Completas no menu de tema.':'Transparente deixa ver o que está atrás. Opaco dá mais contraste ao texto.'; }
+ function pintaVid(){ const b=$('nx-vb'); if(!b) return; const x=b.querySelector('input'), c=R.classList; if(x.value!==RS.v) x.value=RS.v; x.style.setProperty('--p',RS.v+'%'); b.querySelector('em').textContent=RS.g==='x'?RS.v+'%':'desligada'; const nt=b.querySelector('.nt'); nt.textContent=!c.contains('aurora')?'Vale nos temas Aurora e Aurora claro.':c.contains('fx-leve')?'As animações estão no modo leve, que não desfoca o vidro. Mude para Completas ou Nenhuma no menu de tema.':'Transparente deixa ver o que está atrás. Opaco dá mais contraste ao texto.'; }
  let NS=null; const BN={h:[0,359,'Cor'],s:[0,100,'Intensidade'],l:[35,92,'Tom']};
  function pintaNc(){ const el=$('nx-nc'); if(!el) return; el.hidden=RS.n!=='x'; const a=RS.nc||'#22dcff'; if(!NS||hsl(...NS)!==a) NS=rgbHsl(a); const [h,s,l]=NS; el.querySelectorAll('[data-n]').forEach(b=>{ const k=b.dataset.n, [mi,ma]=BN[k], v=NS['hsl'.indexOf(k)]; b.style.setProperty('--p',Math.max(0,Math.min(1,(v-mi)/(ma-mi)))); b.setAttribute('aria-valuenow',Math.round(v)); if(k==='s') b.style.backgroundImage=`linear-gradient(90deg,${hsl(h,0,l)},${hsl(h,100,l)})`; if(k==='l') b.style.backgroundImage=`linear-gradient(90deg,${hsl(h,s,35)},${hsl(h,s,60)},${hsl(h,s,92)})`; }); el.classList.toggle('vz',!RS.nc); el.style.setProperty('--cv',a); }
  let HS=null; const BR={h:[0,359,'Cor'],s:[15,100,'Intensidade'],l:[28,72,'Tom']};
@@ -23061,7 +23061,7 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
   /* ---------- Extreme Glass: refração nas barras (Chrome/Edge); nos demais fica o desfoque ---------- */
   { const CR=/Chrom(e|ium)\//.test(navigator.userAgent)&&!/iPhone|iPad/.test(navigator.userAgent), NS='http://www.w3.org/2000/svg', A=[['sb',()=>document.getElementById('sidebar')],['tb',()=>document.querySelector('.topbar')],['dk',()=>document.querySelector('#nx-dock')],['rl',()=>document.getElementById('nx-rail')]]; let sv, RO, T, lento=0;
     const lz=()=>-Math.round(22+62*(+R.style.getPropertyValue('--vt')||0)/100), mapa=(w,h,r)=>{ const b=Math.min(20,Math.min(w,h)*.2); return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="${NS}" width="${w}" height="${h}"><defs><linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="${b*.5}"/></filter></defs><rect width="100%" height="100%" fill="url(#x)"/><rect width="100%" height="100%" fill="url(#y)" style="mix-blend-mode:screen"/><rect x="${b*.7}" y="${b*.7}" width="${w-b*1.4}" height="${h-b*1.4}" rx="${r}" fill="#808000" filter="url(#b)"/></svg>`); };
-    const faz=()=>{ const on=CR&&!lento&&R.dataset.nxg==='x'&&R.classList.contains('aurora')&&!R.classList.contains('fx-leve')&&!R.classList.contains('fx-off'); R.classList.toggle('nx-lq',on); if(!on) return;
+    const faz=()=>{ const on=CR&&!lento&&R.dataset.nxg==='x'&&R.classList.contains('aurora')&&!R.classList.contains('fx-leve'); R.classList.toggle('nx-lq',on); if(!on) return;
       if(!sv){ sv=document.createElementNS(NS,'svg'); sv.setAttribute('aria-hidden','true'); sv.style.cssText='position:absolute;width:0;height:0;overflow:hidden'; document.body.append(sv); RO=new ResizeObserver(()=>{ clearTimeout(T); T=setTimeout(faz,140); }); A.forEach(a=>{ const e=a[1](); if(e) RO.observe(e); }); }
       const k=A.map(([n,f])=>{ const e=f(), w=e?e.offsetWidth:0, h=e?e.offsetHeight:0; return [n,w,h,e?parseFloat(getComputedStyle(e).borderTopLeftRadius)||0:0]; }); const kk=k+'|'+lz(); if(sv._k===kk) return; sv._k=kk;
       sv.innerHTML=k.filter(x=>x[1]&&x[2]).map(([n,w,h,r])=>`<filter id="lq-${n}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${mapa(w,h,r)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${lz()}" xChannelSelector="R" yChannelSelector="G"/></filter>`).join(''); };
@@ -23210,6 +23210,16 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
  }
 })();
 </script>
+<style id="tf-css">/* ===== mesmo tom em todos os níveis de animação; "Leves" troca o desfoque por uma película quase opaca ===== */
+html.nx.nx.nx.nx.nx.fx-leve[data-nxg=x].aurora :is(.sidebar,.topbar,#nx-dock,#nx-rail,.nx-lg){background:var(--vsh),color-mix(in srgb,color-mix(in srgb,var(--vk) 89%,var(--accent)) 91%,transparent)!important;box-shadow:var(--rim),var(--vg),0 18px 40px -22px rgba(0,0,0,.7)}
+html.nx.nx.nx.fx-leve[data-nxg=x].aurora .modal{background:var(--vsh),color-mix(in srgb,var(--bg) 97%,transparent);box-shadow:var(--rim),0 40px 90px -30px rgba(0,0,0,.85)}
+html.nx.nx.nx.nx.fx-leve[data-nxg=x].aurora :is(#nx-fly,#nx-pend,.tm-cc,.nt-drop,#nx-cmd .nx-cx){background:var(--vsh),color-mix(in srgb,var(--bg) 91%,var(--accent))!important;box-shadow:var(--rim),0 24px 60px -20px rgba(0,0,0,.7)!important}
+/* resumo do dia: progresso em vidro, sem a fita verde */
+html.nx .it-p{height:5px;margin:0 18px 12px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--text) 8%,transparent);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--text) 14%,transparent)}
+html.nx .it-p i{border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--text) 30%,transparent),color-mix(in srgb,var(--text) 14%,transparent));box-shadow:inset 0 .5px 0 rgba(255,255,255,.4);transition:width .5s var(--sv,ease)}
+/* atalhos compactados: o brilho não é mais cortado em retângulo e a ponta some aos poucos */
+html.nx .nx-bx.cp .nx-at{margin:-12px 0 -12px -12px;padding:12px 16px 12px 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px calc(100% - 22px),transparent)}
+</style>
 <style id="nc-css">/* ===== cor do neon escolhida ===== */
 html.nx #nx-nc[hidden]{display:none}
 html.nx #nx-nc .op button{padding:0;min-width:0}
@@ -23224,7 +23234,7 @@ html.nx[data-nxn=x][data-nxnc][data-ic][data-ic][data-ic] .ini-ico .ini-ib.ini-i
 html.nx[data-nxn=x][data-nxnc][data-ic][data-ic] .ini-ico.ini-ico .ini-ib .ic-sv{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--n1) calc(var(--ng)*100%),transparent))}
 html.nx[data-nxn=x][data-nxnc] .pn-sg>i{--c:var(--n1)}
 html.nx[data-nxn=x][data-nxnc].dark{--vg:0 0 30px -10px var(--n1),0 0 44px -14px color-mix(in srgb,var(--n1) 80%,transparent)}
-html.nx[data-nxn=x][data-nxnc][data-nxg=x].aurora.dark:not(.fx-leve):not(.fx-off) :is(.topbar,#nx-dock,#nx-rail,.sidebar){box-shadow:inset 0 1px 0 var(--eg-l),inset 0 -1px 0 var(--eg-m),inset 0 0 24px var(--eg-f),0 0 30px -10px var(--n1),0 0 44px -14px var(--n1)}
+html.nx[data-nxn=x][data-nxnc][data-nxg=x].aurora.dark:not(.fx-leve) :is(.topbar,#nx-dock,#nx-rail,.sidebar){box-shadow:inset 0 1px 0 var(--eg-l),inset 0 -1px 0 var(--eg-m),inset 0 0 24px var(--eg-f),0 0 30px -10px var(--n1),0 0 44px -14px var(--n1)}
 html.nx[data-nxn=x][data-nxnc] .nx-dm.nx-dm{background:linear-gradient(135deg,color-mix(in srgb,var(--nkd) 82%,#fff),var(--nkd) 55%,color-mix(in srgb,var(--nkd) 70%,#000))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 24px -3px var(--n1)!important}
 html.nx[data-nxn=x][data-nxnc] :is(.nx-at>button,.cx,.pl){--c:var(--n1)!important}
 html.nx:where([data-nxn=x][data-nxnc].dark) :is(.vt-q,.vs-i,.nx-at>button,.hc-i,.kpi,.funil-et,.fu-fase,.cpv-mb,.ct-mr,.lv-hud>div,.t-f,.ec-m,.ec-c,.ec-c2,.an-fs,.an-rb,.an-vc>label,.an-kp>div,.an-dm>div,.sol-ks>div,.sol-kp>div,.sol-ch,.rc-flow>div,.ia-cmd,.pr-nav>button:not(.on),.cx,.in-kp>div,.lv-kp>div:not(.big),.se-pv>div,.co-t,.pl,.z-par){border-color:color-mix(in srgb,var(--n1) 62%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 18px color-mix(in srgb,var(--n1) 11%,transparent),0 0 16px -6px color-mix(in srgb,var(--n1) 75%,transparent)!important}
