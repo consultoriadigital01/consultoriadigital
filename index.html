@@ -23100,7 +23100,7 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
   return j; }
  function macCheia(j){ j.cheia=!j.cheia; L.s('bp_mac_c_'+j.k,j.cheia?'1':'0'); j.e.classList.add('muda'); macPos(j); setTimeout(()=>{ j.e.classList.remove('muda'); nxTbLarg(); macVt(); },340); }
  /* deixa a janela na frente sem redesenhar o conteúdo dela */
- function macVt(){ if(typeof VT_ON!=='undefined'&&VT_ON&&window.nxVtMede&&abaAtual==='catalogo') nxVtMede(); }
+ function macVt(){ if(typeof VT_ON==='undefined'||!VT_ON||!window.nxVtMede||abaAtual!=='catalogo') return; nxVtMede(); const m=()=>{ const w=document.querySelector('.mw .vt-w'), e=w&&w.querySelector('.vt-est'); if(e&&e.offsetHeight){ const a=w.getBoundingClientRect(), b=e.getBoundingClientRect(); w.style.setProperty('--vna',Math.round(b.top-a.top+b.height/2-23)+'px'); } }; [60,500,1400].forEach(x=>setTimeout(m,x)); }
  function macFoco(j,so){ setTimeout(macVt,30); if(jAt) jAt.e.classList.remove('at'); const sl=j?j.e.querySelector('.mw-c'):null; if(sl&&ctx.parentNode!==sl){ const p=ctx.parentNode; if(p&&p.className==='mw-c') p.replaceChildren(ctx.cloneNode(true)); sl.replaceChildren(ctx); } else if(!j&&ctx.closest('.mw')) document.querySelector('main.content').prepend(ctx); jAt=j; if(j){ setTimeout(()=>macTit(j),80); setTimeout(()=>macTit(j),780); } if(j){ j.z=++jz; j.e.style.zIndex=jz; j.e.classList.add('at'); } const k=j?j.k:'inicio'; if(so) return; if(abaAtual!==k){ abaAtual=k; const el=nav(k); sb.querySelectorAll('.nav-item.active').forEach(n=>n.classList.remove('active')); el&&el.classList.add('active'); $('tb-title').textContent=TITULOS[k]||k; tbTopo(k); try{ window.nxCab&&nxCab(k); }catch(e){} L.s('bp_aba',k); try{ navReg(); }catch(e){} faixa(); } nxTbLarg(); macDia(); pintaRail(); }
  function macTit(j){ if(abaAtual!==j.k) return; const n=document.querySelector('#ux-head .ux-blk em'), d=j.e.querySelector('.mw-h>small'); if(d&&n) d.textContent=n.textContent; }
  function macMin(k){ const j=JN.get(k); if(!j||j.min) return; j.min=true; j.st=j.b.scrollTop; pintaRail(); macAnima(j,true,()=>{ if(j.min) j.e.hidden=true; }); macFoco(vis()[0]||null); }
@@ -23117,7 +23117,7 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
   const bt=k=>{ const x=area(k), j=JN.get(k), c=cont(x.b), h=c&&c.classList.contains('hot'); return `<button class="nx-rb mk${j&&!j.min&&foco===j?' on':''}${j?' tem':''}${j&&j.min?' mi':''}" data-k="${k}" data-d="${E(x.n)}" aria-label="${E(x.n)}"${j?` aria-description="${j.min?'Minimizada':'Aberta'}"`:''}>${x.ic}${h?`<i class="pt n">${Number(c.textContent)>99?'99+':E(c.textContent)}</i>`:''}${j?'<i class="dt"></i>':''}</button>`; }, ini=area('inicio');
   const H=`<button class="nx-rb mk${foco?'':' on'}" data-k="inicio" data-d="Início" aria-label="Início">${ini?ini.ic:'BYD'}<i class="dt"></i></button><button class="nx-rb mk" data-a="1" data-d="Todas as áreas" aria-haspopup="true" aria-label="Áreas">${ESP}</button><button class="nx-rb mk" data-cmd="1" data-d="Buscar  ·  Ctrl K" aria-label="Buscar">${I('busca')}</button><i class="nx-rh"></i>${P.map(bt).join('')}${ab.length?'<i class="nx-rh"></i>'+ab.map(bt).join(''):''}<i class="nx-rh"></i>${fila?`<button class="nx-rb nx-hb" data-h="1" data-d="${hz?'Recolher':'Abrir'} a barra" aria-expanded="${hz}" aria-label="${hz?'Recolher':'Abrir'}">${I('seta')}</button>`:''}<button class="nx-rb" data-t="1" data-d="Claro ou escuro" aria-label="Tema">${I(escuro()?'sol':'lua')}</button>`;
   if(rail._m===H) return; rail._m=H; const sx=rail.scrollLeft; rail.innerHTML=H; rail.scrollLeft=sx; rail.style.setProperty('--nx-n',rail.querySelectorAll('.nx-rb').length); requestAnimationFrame(()=>{ macCabe(); const o=rail.querySelector('.nx-rb.on'); if(o&&!rail.classList.contains('cabe')&&!largo()){ const L0=o.offsetLeft-12, R0=o.offsetLeft+o.offsetWidth+12-rail.clientWidth; if(rail.scrollLeft>L0||rail.scrollLeft<R0) rail.scrollTo({left:o.offsetLeft-rail.clientWidth/2+o.offsetWidth/2,behavior:'smooth'}); } }); }
- function macCabe(){ rail.classList.remove('cabe'); if(!mac()) return; const v=getComputedStyle(rail).flexDirection==='column'; rail.classList.toggle('cabe',v?rail.scrollHeight<=rail.clientHeight+1:rail.scrollWidth<=rail.clientWidth+1); }
+ function macCabe(){ rail.classList.remove('cabe'); if(!mac()||!largo()||matchMedia('(pointer:coarse)').matches||!rail.clientWidth) return; const v=getComputedStyle(rail).flexDirection==='column'; rail.classList.toggle('cabe',v?rail.scrollHeight<=rail.clientHeight+1:rail.scrollWidth<=rail.clientWidth+1); }
  /* menu do ícone (botão direito ou segurar) */
  function macMenu(b){ const k=b.dataset.k, j=JN.get(k), P=noDock(), fx=P.includes(k), i=P.indexOf(k), o=(m,n)=>`<button data-mm="${m}" data-x="${k}"><span>${n}</span></button>`; b._mm=`<small>${E(b.dataset.d)}</small>`+(j&&!j.min?o('min','Minimizar'):o('abre',j?'Restaurar':'Abrir'))+(j?o('fecha','Fechar janela'):'')+(k==='inicio'?'':o(fx?'tira':'fixa',fx?'Remover da Dock':'Manter na Dock')+(fx&&i>0?o('esq','Mover para antes'):'')+(fx&&i<P.length-1?o('dir','Mover para depois'):''))+([...JN.values()].length>1?o('todas','Fechar todas as janelas'):''); const d=b.dataset; const a=d.a; abreFly(b); delete b._mm; }
  function macFaz(m,k){ fechaFly(); const P=noDock(), G2=()=>{ L.s('bp_mac_dock',JSON.stringify(P)); pintaRail(); }, i=P.indexOf(k); if(m==='min') k==='inicio'?0:macMin(k); else if(m==='abre') macToca(k,true); else if(m==='fecha') macFecha(k); else if(m==='fixa'){ P.push(k); G2(); } else if(m==='tira'){ P.splice(i,1); G2(); } else if(m==='esq'||m==='dir'){ const n=i+(m==='esq'?-1:1); [P[i],P[n]]=[P[n],P[i]]; G2(); } else if(m==='todas'){ [...JN.keys()].forEach(x=>macFecha(x,true)); jAt=null; setTab('inicio'); } }
@@ -23785,6 +23785,34 @@ html.nx-mac.nx-hz #nx-rail .mi .dt{bottom:auto;top:26px;margin-left:4px}@media(m
 @media(max-width:900px){html.nx.nx-dr #nx-dock #nx-dl{height:36px;top:4px}}
 html.nx.nx-mac.vt-cheia .mw .vt-g{min-height:calc(100dvh - var(--vtb,20px) + 22px)}
 html.nx .mw .vt-fs{top:12px;bottom:auto}
+</style>
+<style id="ar-css">
+/* ===== barra do topo flutuante, no mesmo formato da barra de atalhos ===== */
+html.nx{--tt:8px;--th:44px;--mb:calc(var(--tt) + var(--th))}
+html.nx .topbar.topbar.tb2{inset:var(--tt) max(10px,env(safe-area-inset-right,0px)) auto max(10px,env(safe-area-inset-left,0px))!important;height:var(--th);border-width:1px!important;border-radius:calc(22px*var(--rk,1))!important;padding:0 14px 0 16px}
+html.nx .topbar.topbar.tb2::before{border-radius:inherit}html.nx[data-nxn=x] .topbar.topbar.tb2::after{inset:-1px;border-radius:inherit}
+html.nx .topbar.topbar.tb2 #mb-dia .it-p{left:24px;right:24px;bottom:1px;border-radius:2px}html.nx .topbar.topbar.tb2 #mb-dia .it-p i{border-radius:2px}
+html.nx:not(.aurora) .topbar.topbar.tb2{border:1px solid var(--border)!important;box-shadow:0 14px 30px -20px rgba(20,40,80,.45)}
+@media(min-width:901px){html.nx:not(.aurora) #sidebar.sidebar{top:calc(var(--mb) + 8px)!important}}
+@media(max-width:900px){
+ html.nx{--tt:calc(4px + env(safe-area-inset-top,0px));--th:72px;--mb:calc(var(--tt) + var(--th))}
+ html.nx .topbar.topbar.tb2{padding:0 10px;gap:0 6px;border-radius:calc(24px*var(--rk,1))!important}
+ html.nx .topbar.tb2 .topbar-right .btn-icon{width:30px}html.nx .topbar.tb2 .nv-hist button{width:25px}
+ html.nx #mb-dia{padding:0 3px}
+}
+@media(min-width:901px) and (max-height:520px){html.nx{--tt:5px;--th:36px;--mb:calc(var(--tt) + var(--th))}html.nx .topbar.topbar.tb2{border-radius:calc(18px*var(--rk,1))!important}}
+/* ===== ícones no mesmo vidro das barras (seguem a barra de transparência de Ajustes) ===== */
+html.nx.nx.nx.nx.nx.nx.nx[data-nxg=x].aurora:not(.fx-leve) :is(.ini-ico .ini-ib.ini-ib.ini-ib.ini-ib,.nx-pi .ini-ib.ini-ib.ini-ib.ini-ib){background:var(--vsh),color-mix(in srgb,var(--vk) var(--gkb),transparent)!important;-webkit-backdrop-filter:blur(max(var(--gb),7px)) saturate(1.8) brightness(var(--vl,.86))!important;backdrop-filter:blur(max(var(--gb),7px)) saturate(1.8) brightness(var(--vl,.86))!important;border:1px solid color-mix(in srgb,rgba(255,255,255,.5) 60%,transparent)!important;box-shadow:var(--rim),0 14px 26px -16px rgba(0,0,0,.75)!important}
+html.nx.nx.nx.nx.nx.nx.nx[data-nxg=x][data-nxn=x].aurora:not(.fx-leve) :is(.ini-ico .ini-ib.ini-ib.ini-ib.ini-ib,.nx-pi .ini-ib.ini-ib.ini-ib.ini-ib){background:var(--vsh),radial-gradient(90% 80% at 30% 0,color-mix(in srgb,var(--k) 16%,transparent),transparent 78%),color-mix(in srgb,var(--vk) var(--gkb),transparent)!important;border:1px solid color-mix(in srgb,var(--k) 62%,rgba(255,255,255,.3))!important;box-shadow:var(--rim),inset 0 0 12px color-mix(in srgb,var(--k) 16%,transparent),0 14px 26px -16px rgba(0,0,0,.75)!important}
+html.nx[data-nxg=x].aurora .ini-ico .ini-ib .ic-sv{position:relative;z-index:1}
+html.nx.nx.nx.nx[data-nxg=x].aurora:not(.fx-leve) .nx-at button{background:var(--vsh),color-mix(in srgb,var(--vk) var(--gkb),transparent)!important;box-shadow:var(--rim)!important}
+html.nx.nx.nx.nx[data-nxg=x].aurora.dark:not(.fx-leve) #sidebar .lg-nic.lg-nic{background:var(--vsh),color-mix(in srgb,var(--vk) var(--gkb),transparent)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.26),inset 0 1px 1px -.5px rgba(255,255,255,.7),inset 0 -1px 1px -.5px rgba(255,255,255,.32)!important}
+/* a entrada do ícone só move (com opacidade o desfoque de trás não aparece) */
+html.nx[data-nxg=x].aurora .ini-home .ini-ico{animation-name:iniVd!important}@keyframes iniVd{from{transform:translateY(10px)}to{transform:none}}
+@media(max-width:900px){html.nx #mb-dia .it{gap:4px}html.nx #mb-dia .it-h{min-width:0;flex:0 1 auto;overflow:hidden}html.nx #mb-dia .it-b{padding:0 3px}html.nx #mb-dia .it-r{gap:3px}html.nx #mb-dia{padding:0 6px 0 4px}}
+@media(max-width:425px){html.nx #mb-dia .it-h{letter-spacing:-.02em;column-gap:4px}html.nx #mb-dia .it-b{padding:0 2px}html.nx #mb-dia .it-b i{gap:3px}html.nx #mb-dia .it-b svg{width:14px;height:14px}html.nx #mb-dia .it-r{gap:2px}}
+/* setas da Vitrine na janela */
+html.nx .mw .vt-nv{top:var(--vna,42%)!important}
 </style>
 <style id="vgh-css">
 html.vg{--v0:#0a1322;--gf:rgba(150,185,235,.10);--gf2:rgba(150,185,235,.16);--gll:rgba(190,215,250,.22);--vln:rgba(190,215,250,.17);--vtx:#eef4fb;--vt2:#b6c3d4;--fl:rgba(14,24,42,.50);--fs:rgba(15,25,43,.80);--al:#5cb3ee;--ad:#1c6aac;
