@@ -23100,7 +23100,7 @@ html.nx.nx.nx.nx.nx.nx-fd #ux-head>.ux-blk{background-color:color-mix(in srgb,va
   return j; }
  function macCheia(j){ j.cheia=!j.cheia; L.s('bp_mac_c_'+j.k,j.cheia?'1':'0'); j.e.classList.add('muda'); macPos(j); setTimeout(()=>{ j.e.classList.remove('muda'); nxTbLarg(); macVt(); },340); }
  /* deixa a janela na frente sem redesenhar o conteúdo dela */
- function macVt(){ if(typeof VT_ON==='undefined'||!VT_ON||!window.nxVtMede||abaAtual!=='catalogo') return; nxVtMede(); const m=()=>{ const w=document.querySelector('.mw .vt-w'), e=w&&w.querySelector('.vt-est'); if(e&&e.offsetHeight){ const a=w.getBoundingClientRect(), b=e.getBoundingClientRect(); w.style.setProperty('--vna',Math.round(b.top-a.top+b.height/2-23)+'px'); } }; [60,500,1400].forEach(x=>setTimeout(m,x)); }
+ function macVt(){ if(typeof VT_ON==='undefined'||!VT_ON||!window.nxVtMede||abaAtual!=='catalogo') return; nxVtMede(); const m=()=>{ const w=document.querySelector('.mw .vt-w'), e=w&&w.querySelector('.vt-im'); if(e&&e.offsetHeight){ const a=w.getBoundingClientRect(), b=e.getBoundingClientRect(); w.style.setProperty('--vna',Math.round(b.top-a.top+b.height/2-23)+'px'); } }; [60,500,1400].forEach(x=>setTimeout(m,x)); }
  function macFoco(j,so){ setTimeout(macVt,30); if(jAt) jAt.e.classList.remove('at'); const sl=j?j.e.querySelector('.mw-c'):null; if(sl&&ctx.parentNode!==sl){ const p=ctx.parentNode; if(p&&p.className==='mw-c') p.replaceChildren(ctx.cloneNode(true)); sl.replaceChildren(ctx); } else if(!j&&ctx.closest('.mw')) document.querySelector('main.content').prepend(ctx); jAt=j; if(j){ setTimeout(()=>macTit(j),80); setTimeout(()=>macTit(j),780); } if(j){ j.z=++jz; j.e.style.zIndex=jz; j.e.classList.add('at'); } const k=j?j.k:'inicio'; if(so) return; if(abaAtual!==k){ abaAtual=k; const el=nav(k); sb.querySelectorAll('.nav-item.active').forEach(n=>n.classList.remove('active')); el&&el.classList.add('active'); $('tb-title').textContent=TITULOS[k]||k; tbTopo(k); try{ window.nxCab&&nxCab(k); }catch(e){} L.s('bp_aba',k); try{ navReg(); }catch(e){} faixa(); } nxTbLarg(); macDia(); pintaRail(); }
  function macTit(j){ if(abaAtual!==j.k) return; const n=document.querySelector('#ux-head .ux-blk em'), d=j.e.querySelector('.mw-h>small'); if(d&&n) d.textContent=n.textContent; }
  function macMin(k){ const j=JN.get(k); if(!j||j.min) return; j.min=true; j.st=j.b.scrollTop; pintaRail(); macAnima(j,true,()=>{ if(j.min) j.e.hidden=true; }); macFoco(vis()[0]||null); }
@@ -23813,6 +23813,7 @@ html.nx[data-nxg=x].aurora .ini-home .ini-ico{animation-name:iniVd!important}@ke
 @media(max-width:425px){html.nx #mb-dia .it-h{letter-spacing:-.02em;column-gap:4px}html.nx #mb-dia .it-b{padding:0 2px}html.nx #mb-dia .it-b i{gap:3px}html.nx #mb-dia .it-b svg{width:14px;height:14px}html.nx #mb-dia .it-r{gap:2px}}
 /* setas da Vitrine na janela */
 html.nx .mw .vt-nv{top:var(--vna,42%)!important}
+html.nx .mw .vt-g:has(.vt-est) .vt-fs{top:46px}
 </style>
 <style id="vgh-css">
 html.vg{--v0:#0a1322;--gf:rgba(150,185,235,.10);--gf2:rgba(150,185,235,.16);--gll:rgba(190,215,250,.22);--vln:rgba(190,215,250,.17);--vtx:#eef4fb;--vt2:#b6c3d4;--fl:rgba(14,24,42,.50);--fs:rgba(15,25,43,.80);--al:#5cb3ee;--ad:#1c6aac;
